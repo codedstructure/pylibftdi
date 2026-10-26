@@ -1,6 +1,10 @@
 pylibftdi changes
 =================
 
+0.24.2
+------
+* No functional changes; dev-dependency updates only
+
 0.24.1
 ------
 * No functional changes; CI & docs fixes only

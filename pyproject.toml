@@ -1,6 +1,6 @@
 [project]
 name = "pylibftdi"
-version = "0.24.1"
+version = "0.24.2"
 description = "Pythonic interface to FTDI devices using libftdi."
 license = "MIT"
 authors = [
