@@ -10,33 +10,40 @@ all: container test lint build
 container:
 	docker build -t pylibftdi-dev:latest .
 
+IMAGE := pylibftdi-dev:latest
+DOCKER_ARGS := \
+	-v $$PWD:/app \
+	-w /app \
+	-e UV_PROJECT_ENVIRONMENT=/tmp/.venv
+DOCKER_RUN := docker run --rm -t $(DOCKER_ARGS) $(IMAGE)
+
 .PHONY: build
 build:
-	docker run --rm -t -v $$PWD:/app -w /app pylibftdi-dev:latest uv build
+	$(DOCKER_RUN) uv build
 
 .PHONY: test
 test:
-	docker run --rm -t -v $$PWD:/app -w /app pylibftdi-dev:latest uv run pytest
+	$(DOCKER_RUN) uv run pytest
 
 .PHONY: lint
 lint:
-	docker run --rm -t -v $$PWD:/app -w /app pylibftdi-dev:latest bash -c 'uv run ruff format --check . && uv run ruff check src tests && uv run mypy src'
+	$(DOCKER_RUN) bash -c 'uv run ruff format --check . && uv run ruff check src tests && uv run mypy src'
 
 .PHONY: format
 format:
-	docker run --rm -t -v $$PWD:/app -w /app pylibftdi-dev:latest bash -c 'uv run ruff format . && uv run ruff check --fix src tests'
+	$(DOCKER_RUN) bash -c 'uv run ruff format . && uv run ruff check --fix src tests'
 
 .PHONY: shell
 shell:
 	# Drop into a shell where e.g. `uv run python -m pylibftdi.examples.list_devices` etc can be run
-	docker run --rm -it -v $$PWD:/app -w /app pylibftdi-dev:latest bash
+	docker run --rm -it $(DOCKER_ARGS) $(IMAGE) bash
 
 .PHONY: docs
 docs:
-	uv run --group docs sphinx-build -b html docs docout/html
-	uv run python -m webbrowser "file://$(abspath docout/html/index.html)"
+	$(DOCKER_RUN) uv run --group docs sphinx-build -b html docs docout/html
+	python3 -m webbrowser "file://$(abspath docout/html/index.html)"
 
 .PHONY: clean
 clean:
 	# Ideally this would remove all relevant dev containers too...
-	rm -rf dist/ .venv/ docout/
+	rm -rf dist/ docout/

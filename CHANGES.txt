@@ -1,6 +1,12 @@
 pylibftdi changes
 =================
 
+0.25.0
+------
+* Support Python3.15
+* Drop support for EOL Python3.10 - require Python3.11+
+* Update docker build to use Ubuntu 26.04
+
 0.24.2
 ------
 * No functional changes; dev-dependency updates only

@@ -1,9 +1,9 @@
 # Defines an ubuntu-based dev container for development and testing of pylibftdi
 
 # As well as providing uv etc, this pre-installs the required libftdi1-2
-# package, providing libftdi 1.5 (as of Ubuntu 24.04) and all its dependencies.
+# package, providing libftdi 1.5 (as of Ubuntu 26.04) and all its dependencies.
 
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 WORKDIR /app
 
 RUN \
@@ -13,5 +13,11 @@ RUN \
 
 # Make uv available on PATH
 ENV PATH="/root/.local/bin:$PATH"
+ENV PATH="/opt/venv/bin:$PATH"
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv
+
+# README.rst is referenced from pyproject.toml
+COPY pyproject.toml uv.lock README.rst ./
+RUN uv sync --all-groups --no-install-project
 
 CMD ["bash"]
