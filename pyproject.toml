@@ -43,9 +43,12 @@ dev = [
     "mypy>=1.13",
 ]
 docs = [
-    "sphinx>=8.0",
-    "sphinx-rtd-theme>=3.0",
+    "sphinx>=9.2",
+    "sphinx-rtd-theme>=3.1",
 ]
+
+[tool.uv.dependency-groups.docs]
+requires-python = ">=3.13"
 
 [tool.setuptools.packages.find]
 where = ["src"]
